@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ExtractIQ — Preserving the past. Informing the future.</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue: #0B2E4A;
+    --teal: #17A2A4;
+    --teal-light: #e8f7f7;
+    --offwhite: #F7F8FA;
+    --grey: #F0F2F5;
+    --border: #E6E8EB;
+    --text: #1A1A2E;
+    --muted: #6B7280;
+    --dark: #111827;
+    --radius: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', 'Segoe UI', sans-serif; color: var(--text); background: #fff; font-size: 16px; line-height: 1.6; }
+
+  /* ── HEADER ── */
+  #header {
+    position: sticky; top: 0; z-index: 100;
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    height: 72px;
+    display: flex; align-items: center;
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  }
+  .logo {
+    font-size: 1.35rem; font-weight: 700; color: var(--blue); text-decoration: none; letter-spacing: -0.5px; white-space: nowrap;
+  }
+  .logo span { color: var(--teal); }
+  nav { display: flex; align-items: center; gap: 28px; }
+  nav a {
+    text-decoration: none; color: var(--muted); font-size: 0.9rem; font-weight: 500;
+    transition: color .2s; white-space: nowrap;
+  }
+  nav a:hover, nav a.active { color: var(--blue); }
+  .btn { display: inline-block; padding: 10px 20px; border-radius: 6px; font-size: 0.875rem; font-weight: 600; cursor: pointer; transition: all .2s; text-decoration: none; border: none; }
+  .btn-primary { background: var(--teal); color: #fff; }
+  .btn-primary:hover { background: #148e90; }
+  .btn-secondary { background: transparent; color: var(--teal); border: 1.5px solid var(--teal); }
+  .btn-secondary:hover { background: var(--teal-light); }
+  .btn-white { background: #fff; color: var(--blue); }
+  .btn-white:hover { background: #f0f0f0; }
+  .btn-outline-white { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.6); }
+  .btn-outline-white:hover { background: rgba(255,255,255,.1); }
+
+  /* ── PAGE TOGGLE ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── SECTION BASE ── */
+  section { padding: 88px 32px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
+  h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; line-height: 1.15; color: var(--blue); letter-spacing: -0.5px; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 700; line-height: 1.2; color: var(--blue); letter-spacing: -0.3px; }
+  h3 { font-size: 1.05rem; font-weight: 600; color: var(--blue); }
+  p { color: #374151; }
+  .subhead { font-size: 1.1rem; color: #4B5563; line-height: 1.7; margin-top: 16px; }
+  .microcopy { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+
+  /* ── HERO ── */
+  #hero { background: #fff; padding-top: 80px; padding-bottom: 80px; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .value-bullets { list-style: none; margin: 24px 0 32px; display: flex; flex-direction: column; gap: 10px; }
+  .value-bullets li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.95rem; color: #374151; }
+  .value-bullets li::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: var(--teal); flex-shrink: 0; margin-top: 2px; display: flex; align-items: center; justify-content: center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='white'%3E%3Cpath d='M13.5 4.5L6.5 11.5L3 8'/%3E%3C/svg%3E"); background-size: 70%; background-repeat: no-repeat; background-position: center; }
+  .cta-row { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .text-link { color: var(--teal); font-size: 0.9rem; font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+  .text-link:hover { text-decoration: underline; }
+
+  /* Hero Visual */
+  .hero-visual { position: relative; }
+  .visual-card {
+    background: var(--offwhite); border: 1px solid var(--border); border-radius: 14px;
+    overflow: hidden; box-shadow: 0 16px 48px rgba(11,46,74,.1);
+  }
+  .visual-card-header { background: var(--blue); padding: 14px 20px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.r { background: #FF5F57; } .dot.y { background: #FEBC2E; } .dot.g { background: #28C840; }
+  .visual-card-body { padding: 20px; }
+  .lib-row { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 6px; margin-bottom: 6px; font-size: 0.82rem; }
+  .lib-row:hover { background: var(--teal-light); }
+  .lib-icon { width: 28px; height: 28px; border-radius: 5px; background: var(--teal); opacity: 0.15; flex-shrink: 0; }
+  .lib-row .lib-icon.blue { background: var(--blue); }
+  .lib-title { font-weight: 500; font-size: 0.82rem; color: var(--blue); }
+  .lib-meta { font-size: 0.72rem; color: var(--muted); margin-left: auto; }
+  .chat-bubble-box { margin-top: 14px; background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .chat-q { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 10px; }
+  .avatar { width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; font-size: 0.65rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+  .avatar.user { background: var(--blue); color: #fff; }
+  .avatar.ai { background: var(--teal); color: #fff; }
+  .bubble { background: var(--offwhite); border-radius: 8px; padding: 8px 12px; font-size: 0.78rem; color: var(--text); line-height: 1.5; }
+  .bubble.ai-bubble { background: var(--teal-light); }
+
+  /* ── TWO COL ── */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .two-col.reverse { direction: rtl; }
+  .two-col.reverse > * { direction: ltr; }
+
+  /* ── CARDS GRID ── */
+  .cards-grid { display: grid; gap: 24px; }
+  .cards-grid.col3 { grid-template-columns: repeat(3, 1fr); }
+  .cards-grid.col2 { grid-template-columns: repeat(2, 1fr); }
+  .cards-grid.col32 { grid-template-columns: repeat(3, 1fr); }
+
+  .card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 28px; box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    transition: box-shadow .2s, transform .2s;
+  }
+  .card:hover { box-shadow: 0 8px 24px rgba(11,46,74,.1); transform: translateY(-2px); }
+  .card-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 1.2rem; }
+  .card h3 { margin-bottom: 8px; }
+  .card p { font-size: 0.9rem; color: var(--muted); }
+
+  /* ── IMPACT CARDS ── */
+  .impact-card { background: #fff; border-left: 4px solid var(--teal); border-radius: var(--radius); padding: 20px 24px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+  .impact-card h3 { font-size: 0.95rem; color: var(--blue); margin-bottom: 4px; }
+  .impact-card p { font-size: 0.85rem; color: var(--muted); }
+
+  /* ── STEPPER ── */
+  .stepper { display: flex; gap: 0; }
+  .step { flex: 1; position: relative; padding: 0 16px 0 0; }
+  .step:last-child { padding-right: 0; }
+  .step-num { width: 40px; height: 40px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; margin-bottom: 16px; flex-shrink: 0; }
+  .step-line { position: absolute; top: 20px; left: 40px; right: 0; height: 2px; background: var(--border); z-index: 0; }
+  .step:last-child .step-line { display: none; }
+  .step h3 { font-size: 0.92rem; margin-bottom: 6px; }
+  .step p { font-size: 0.83rem; color: var(--muted); }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  .compare-table th { padding: 14px 20px; text-align: left; background: var(--blue); color: #fff; font-weight: 600; }
+  .compare-table th:first-child { border-radius: 8px 0 0 0; }
+  .compare-table th:last-child { border-radius: 0 8px 0 0; background: var(--teal); }
+  .compare-table td { padding: 12px 20px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .compare-table tr:nth-child(even) td { background: var(--offwhite); }
+  .compare-table td:last-child { color: var(--teal); font-weight: 500; }
+  .compare-table td:first-child { color: var(--muted); }
+
+  /* ── CHAT EXAMPLE ── */
+  .chat-window { background: #fff; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: 0 8px 32px rgba(11,46,74,.1); max-width: 680px; margin: 0 auto; }
+  .chat-header { background: var(--blue); padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; }
+  .chat-header span { color: #fff; font-weight: 600; font-size: 0.9rem; }
+  .chat-status { display: flex; align-items: center; gap: 6px; color: rgba(255,255,255,.7); font-size: 0.75rem; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: #28C840; }
+  .chat-body { padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+  .chat-msg { display: flex; gap: 12px; align-items: flex-start; }
+  .chat-msg.user-msg { flex-direction: row-reverse; }
+  .chat-msg.user-msg .bubble { background: var(--blue); color: #fff; }
+  .bubble { padding: 12px 16px; border-radius: 10px; font-size: 0.88rem; line-height: 1.6; max-width: 85%; }
+  .bubble ul { margin-top: 8px; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+  .doc-cite { display: inline-flex; align-items: center; gap: 6px; background: var(--teal-light); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; font-size: 0.75rem; color: var(--teal); font-weight: 500; margin-top: 6px; }
+
+  /* ── CTA BAND ── */
+  #cta-band, #cta-ai { background: var(--blue); padding: 88px 32px; text-align: center; }
+  #cta-band h2, #cta-ai h2 { color: #fff; margin-bottom: 16px; }
+  #cta-band p, #cta-ai p { color: rgba(255,255,255,.75); max-width: 540px; margin: 0 auto 36px; font-size: 1rem; }
+  .cta-btn-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* ── TRUST BULLETS ── */
+  .trust-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .trust-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.95rem; color: #374151; }
+  .trust-list li::before { content: '✓'; width: 22px; height: 22px; background: var(--teal); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 800; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── FOOTER ── */
+  footer { background: #0D1117; padding: 64px 32px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; }
+  .footer-logo { font-size: 1.2rem; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .footer-logo span { color: var(--teal); }
+  .footer-tagline { font-size: 0.82rem; color: rgba(255,255,255,.45); font-style: italic; }
+  .footer-col h4 { color: #fff; font-size: 0.82rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-col a { display: block; color: rgba(255,255,255,.5); font-size: 0.85rem; text-decoration: none; margin-bottom: 8px; transition: color .2s; }
+  .footer-col a:hover { color: var(--teal); }
+  .footer-bottom { max-width: 1200px; margin: 40px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08); display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 0.78rem; color: rgba(255,255,255,.3); }
+
+  /* ── BG VARIANTS ── */
+  .bg-white { background: #fff; }
+  .bg-grey { background: var(--offwhite); }
+  .centered { text-align: center; }
+  .centered h2 { max-width: 640px; margin-left: auto; margin-right: auto; }
+  .section-intro { max-width: 560px; margin: 16px auto 48px; color: var(--muted); font-size: 1rem; text-align: center; }
+
+  /* ── SERVICE SECTION ── */
+  .service-highlight { background: var(--blue); border-radius: 14px; padding: 32px; color: #fff; }
+  .service-highlight p { color: rgba(255,255,255,.8); margin-bottom: 16px; font-size: 1rem; }
+  .service-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .service-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.9rem; color: rgba(255,255,255,.85); }
+  .service-list li::before { content: '→'; color: var(--teal); font-weight: 700; }
+  .bold-note { margin-top: 20px; font-weight: 700; color: #fff; font-size: 0.95rem; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.15); }
+
+  /* Library visual */
+  .lib-visual { background: var(--offwhite); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .lib-header { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .lib-header-icon { width: 32px; height: 32px; background: var(--teal); border-radius: 6px; }
+  .lib-header-text h4 { font-size: 0.85rem; font-weight: 600; color: var(--blue); }
+  .lib-header-text p { font-size: 0.72rem; color: var(--muted); }
+
+  /* Governance bullets */
+  .gov-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .gov-list li { display: flex; gap: 14px; align-items: flex-start; }
+  .gov-icon { width: 36px; height: 36px; border-radius: 8px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; }
+  .gov-list h4 { font-size: 0.9rem; font-weight: 600; color: var(--blue); margin-bottom: 2px; }
+  .gov-list p { font-size: 0.82rem; color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .hero-grid, .two-col, .footer-inner { grid-template-columns: 1fr; }
+    .two-col.reverse { direction: ltr; }
+    .cards-grid.col3, .cards-grid.col32 { grid-template-columns: 1fr 1fr; }
+    .stepper { flex-direction: column; }
+    .step-line { display: none; }
+    nav { display: none; }
+  }
+
+  @media (max-width: 640px) {
+    .cards-grid.col3, .cards-grid.col2, .cards-grid.col32 { grid-template-columns: 1fr; }
+    section { padding: 64px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header id="header">
+  <div class="header-inner">
+    <a href="#" class="logo" onclick="showPage('home')">Extract<span>IQ</span></a>
+    <nav>
+      <a href="#" onclick="showPage('home'); scrollTo('what-we-do')" class="active">Solutions</a>
+      <a href="#" onclick="showPage('home'); scrollTo('digital-library')">Digital Library</a>
+      <a href="#" onclick="showPage('chatbot')">AI History Chatbot</a>
+      <a href="#" onclick="showPage('home'); scrollTo('how-it-works')">How It Works</a>
+      <a href="#" onclick="showPage('home'); scrollTo('why-extractiq')">About</a>
+    </nav>
+    <a href="#" class="btn btn-primary" onclick="showPage('home'); scrollTo('cta-band')">Book a Digital History Assessment</a>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════
+     PAGE 1 — HOME
+══════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- § HERO -->
+  <section id="hero" class="bg-white">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="section-label">Organizational Memory</div>
+          <h1>Preserve Your Organization's History — And Put It to Work</h1>
+          <p class="subhead">We transform decades of historical records — paper and electronic, any format — into a structured digital library and AI chatbot that makes your organization's past instantly accessible.</p>
+          <ul class="value-bullets">
+            <li>End-to-end managed service</li>
+            <li>SharePoint digital library delivered ready to use</li>
+            <li>Specialist capture for old and fragile documents</li>
+          </ul>
+          <div class="cta-row">
+            <a href="#" class="btn btn-primary" onclick="showPage('home'); setTimeout(()=>scrollTo('cta-band'),100)">Book a Digital History Assessment</a>
+            <a href="#" class="text-link" onclick="showPage('home'); setTimeout(()=>scrollTo('how-it-works'),100)">See how it works →</a>
+          </div>
+          <p class="microcopy">You provide access. We take care of everything else.</p>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-card">
+            <div class="visual-card-header">
+              <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+              <span style="color:rgba(255,255,255,.6);font-size:.75rem;margin-left:8px;">ExtractIQ Digital Library</span>
+            </div>
+            <div class="visual-card-body">
+              <div class="lib-row"><div class="lib-icon blue"></div><span class="lib-title">Project Archives 1945–1990</span><span class="lib-meta">847 docs</span></div>
+              <div class="lib-row"><div class="lib-icon"></div><span class="lib-title">Contracts & Agreements</span><span class="lib-meta">1,204 docs</span></div>
+              <div class="lib-row"><div class="lib-icon blue"></div><span class="lib-title">Engineering Records</span><span class="lib-meta">3,561 docs</span></div>
+              <div class="lib-row"><div class="lib-icon"></div><span class="lib-title">Inspection Reports</span><span class="lib-meta">629 docs</span></div>
+              <div class="chat-bubble-box">
+                <div class="chat-q">
+                  <div class="avatar user">You</div>
+                  <div class="bubble">"What decisions shaped the 1972 infrastructure upgrade?"</div>
+                </div>
+                <div class="chat-q">
+                  <div class="avatar ai">AI</div>
+                  <div class="bubble ai-bubble">Based on 14 documents from 1971–1973, the primary decision was driven by…</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § PROBLEM -->
+  <section id="problem" class="bg-grey">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-label">The Challenge</div>
+          <h2>When Organizational History Is Hard to Find, Decisions Suffer</h2>
+          <p class="subhead">Critical context is often buried in filing rooms, legacy systems, and unsearchable archives. When historical records are inaccessible, organizations lose time, repeat mistakes, and accept unnecessary risk.</p>
+        </div>
+        <div>
+          <div class="impact-card"><h3>Decisions delayed by missing records</h3><p>Teams spend hours — or days — chasing down documents that should be immediately accessible.</p></div>
+          <div class="impact-card"><h3>Knowledge lost through staff turnover</h3><p>When experienced people leave, they take institutional memory that no system has captured.</p></div>
+          <div class="impact-card"><h3>Repeated work and avoidable cost</h3><p>Without historical context, teams rediscover lessons that have already been learned — at cost.</p></div>
+          <div class="impact-card"><h3>Increased risk from undocumented past actions</h3><p>Commitments, prior designs, and past failures that are forgotten become future liabilities.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § WHAT WE DO -->
+  <section id="what-we-do" class="bg-white centered">
+    <div class="container">
+      <div class="section-label">Our Service</div>
+      <h2>We Become the Custodian of Your Organizational Memory</h2>
+      <p class="section-intro">ExtractIQ specializes in capturing, organizing, and activating the documented history of organizations — regardless of age, format, or condition.</p>
+      <div class="cards-grid col3">
+        <div class="card">
+          <div class="card-icon">📂</div>
+          <h3>Capture</h3>
+          <p>Paper archives, scans, network drives, and legacy systems — ingested completely and systematically.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🗂️</div>
+          <h3>Organize</h3>
+          <p>A structured digital library with meaningful categories, metadata, and governance built in from day one.</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">💬</div>
+          <h3>Activate</h3>
+          <p>An AI chatbot that answers questions using your own historical records — grounded in your data, not public internet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § HOW IT WORKS -->
+  <section id="how-it-works" class="bg-grey">
+    <div class="container">
+      <div class="section-label">Process</div>
+      <h2 style="margin-bottom:48px;">From Archives to Answers — Without Disrupting Your Team</h2>
+      <div class="stepper">
+        <div class="step">
+          <div class="step-line"></div>
+          <div class="step-num">1</div>
+          <h3>Access &amp; Inventory</h3>
+          <p>We assess paper and electronic records and define the right structure for your organization.</p>
+        </div>
+        <div class="step">
+          <div class="step-line"></div>
+          <div class="step-num">2</div>
+          <h3>Capture &amp; Digitize</h3>
+          <p>Documents are scanned or ingested from existing systems, including old and fragile material.</p>
+        </div>
+        <div class="step">
+          <div class="step-line"></div>
+          <div class="step-num">3</div>
+          <h3>Text Extraction</h3>
+          <p>OCR, AI, and specialist review extract usable, searchable text from every document.</p>
+        </div>
+        <div class="step">
+          <div class="step-line"></div>
+          <div class="step-num">4</div>
+          <h3>Classify &amp; Organise</h3>
+          <p>Content is categorized and stored in the digital library with full metadata applied.</p>
+        </div>
+        <div class="step">
+          <div class="step-line"></div>
+          <div class="step-num">5</div>
+          <h3>Deliver &amp; Enable</h3>
+          <p>SharePoint library and AI chatbot are deployed — ready to use, with no configuration needed from your team.</p>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:52px;">
+        <a href="#" class="btn btn-primary" onclick="scrollTo('cta-band')">Book a Digital History Assessment</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- § DIGITAL LIBRARY -->
+  <section id="digital-library" class="bg-white">
+    <div class="container">
+      <div class="two-col">
+        <div class="lib-visual">
+          <div class="lib-header">
+            <div class="lib-header-icon"></div>
+            <div class="lib-header-text"><h4>ExtractIQ Digital Library</h4><p>SharePoint — Delivered &amp; Ready to Use</p></div>
+          </div>
+          <div class="lib-row"><div class="lib-icon blue"></div><span class="lib-title">Infrastructure Projects</span><span class="lib-meta">1985–2024</span></div>
+          <div class="lib-row"><div class="lib-icon"></div><span class="lib-title">Regulatory Correspondence</span><span class="lib-meta">612 docs</span></div>
+          <div class="lib-row"><div class="lib-icon blue"></div><span class="lib-title">Contractor Agreements</span><span class="lib-meta">2,041 docs</span></div>
+          <div class="lib-row"><div class="lib-icon"></div><span class="lib-title">Asset Commissioning Records</span><span class="lib-meta">938 docs</span></div>
+          <div class="lib-row"><div class="lib-icon blue"></div><span class="lib-title">Board Minutes &amp; Decisions</span><span class="lib-meta">441 docs</span></div>
+        </div>
+        <div>
+          <div class="section-label">Core Deliverable</div>
+          <h2>A Digital Library Designed Around Your History</h2>
+          <p class="subhead" style="margin-bottom:28px;">Your SharePoint library is organized around how people actually search — not how documents were filed.</p>
+          <ul class="trust-list">
+            <li>Logical structure based on how people search</li>
+            <li>Metadata extracted and applied automatically</li>
+            <li>Permissions and governance built in from day one</li>
+            <li>Scales as new records are added over time</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § AI CHATBOT (teaser) -->
+  <section id="ai-chatbot" class="bg-grey">
+    <div class="container">
+      <div class="two-col reverse">
+        <div>
+          <div class="section-label">AI History Chatbot</div>
+          <h2>Ask Your History Questions — Get Answers Instantly</h2>
+          <p class="subhead" style="margin-bottom:24px;">Responses are grounded in your actual historical documents — not public data or general AI knowledge.</p>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:28px;">
+            <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-size:.88rem;color:var(--blue);font-style:italic;">"What decisions led to this asset design?"</div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-size:.88rem;color:var(--blue);font-style:italic;">"What past projects affected this site?"</div>
+            <div style="background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px 16px;font-size:.88rem;color:var(--blue);font-style:italic;">"When was this system last upgraded?"</div>
+          </div>
+          <a href="#" class="btn btn-primary" onclick="showPage('chatbot')">Learn About the AI Chatbot →</a>
+        </div>
+        <div class="chat-window">
+          <div class="chat-header">
+            <span>AI History Chatbot</span>
+            <div class="chat-status"><div class="status-dot"></div>Connected to your library</div>
+          </div>
+          <div class="chat-body">
+            <div class="chat-msg user-msg">
+              <div class="avatar user">You</div>
+              <div class="bubble">"Have we worked with supplier ACME Inc. before?"</div>
+            </div>
+            <div class="chat-msg">
+              <div class="avatar ai">AI</div>
+              <div class="bubble ai-bubble">
+                Yes. Your organization previously worked with ACME Inc. on Project P9973 in 1953. ACME provided welding services as part of the original infrastructure construction.
+                <br><br>
+                <div class="doc-cite">📄 Project P9973 Contractor Agreement</div><br>
+                <div class="doc-cite">📄 Welding Inspection Reports 1953–54</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § SPECIALIST SERVICES -->
+  <section id="specialist-services" class="bg-white">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-label">Specialist Capture</div>
+          <h2>Specialist Services for Historical and Hard-to-Read Documents</h2>
+          <p class="subhead">We capture value from documents that are often considered too difficult or risky to digitize — turning your most challenging archives into searchable assets.</p>
+        </div>
+        <div class="card" style="padding:32px;">
+          <h3 style="margin-bottom:20px;">We handle documents others can't:</h3>
+          <ul class="trust-list">
+            <li>Very old or fragile paper</li>
+            <li>Faded or low-quality scans</li>
+            <li>Large-format technical drawings</li>
+            <li>Handwritten records (where feasible)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § OUTCOMES -->
+  <section id="outcomes" class="bg-grey centered">
+    <div class="container">
+      <div class="section-label">Why It Matters</div>
+      <h2>Turn History Into Better Decisions</h2>
+      <p class="section-intro">When organizational history is accessible, the entire business operates with greater confidence and continuity.</p>
+      <div class="cards-grid col32">
+        <div class="card"><div class="card-icon">⚡</div><h3>Faster Planning &amp; Approvals</h3><p>Access historical context in seconds — not weeks of archive retrieval.</p></div>
+        <div class="card"><div class="card-icon">🛡️</div><h3>Reduced Operational Risk</h3><p>Decisions are informed by past commitments, failures, and lessons learned.</p></div>
+        <div class="card"><div class="card-icon">🔍</div><h3>Less Time Searching</h3><p>Teams spend time acting on information — not hunting for it across systems.</p></div>
+        <div class="card"><div class="card-icon">🔄</div><h3>Continuity Through Change</h3><p>Leadership transitions don't mean institutional memory loss.</p></div>
+        <div class="card"><div class="card-icon">💰</div><h3>Better Capital Decisions</h3><p>Historical asset data directly supports more confident investment and planning.</p></div>
+        <div class="card"><div class="card-icon">🤝</div><h3>Knowledge Reuse Across Teams</h3><p>Everyone accesses the same authoritative source — no duplication of effort.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § WHY EXTRACTIQ -->
+  <section id="why-extractiq" class="bg-white">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-label">Why ExtractIQ</div>
+          <h2>Trusted Experts in Organizational History</h2>
+          <p class="subhead">ExtractIQ combines document capture, SharePoint expertise, and AI-driven extraction to deliver practical, usable digital libraries — not experimental technology projects.</p>
+          <p style="margin-top:16px;font-size:.9rem;color:var(--muted);">This is not a software deployment. It is a fully managed service, built around the specific history and needs of your organization.</p>
+        </div>
+        <div>
+          <ul class="trust-list">
+            <li>Managed service model — no internal burden on your team</li>
+            <li>Deep SharePoint expertise for structured digital libraries</li>
+            <li>AI trained on your own data, not generic public datasets</li>
+            <li>Experience with complex, long-lived, and specialist records</li>
+            <li>End-to-end delivery — from assessment to live library</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § CTA BAND -->
+  <section id="cta-band">
+    <div class="container">
+      <div class="section-label" style="color:rgba(255,255,255,.5)">Get Started</div>
+      <h2>Ready to Unlock the Value in Your History?</h2>
+      <p>Start with a Digital History Assessment and see how your records can become a living digital asset — without disrupting your team.</p>
+      <div class="cta-btn-row">
+        <a href="#" class="btn btn-white">Book a Digital History Assessment</a>
+        <a href="#" class="btn btn-outline-white">Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-home -->
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — AI HISTORY CHATBOT
+══════════════════════════════════════════ -->
+<div id="page-chatbot" class="page">
+
+  <!-- § HERO -->
+  <section id="hero-ai-chatbot" class="bg-white">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="section-label">AI History Chatbot</div>
+          <h1>Ask Your Organization's History Questions — Get Answers Instantly</h1>
+          <p class="subhead">The ExtractIQ AI History Chatbot provides a simple conversational interface to your digital library, allowing teams to explore historical records without searching, filtering, or technical expertise.</p>
+          <ul class="value-bullets">
+            <li>Faster access to historical context</li>
+            <li>Reduced reliance on institutional memory</li>
+            <li>Answers grounded in your actual records</li>
+          </ul>
+          <div class="cta-row">
+            <a href="#" class="btn btn-primary">Book a Digital History Assessment</a>
+          </div>
+          <p class="microcopy">A fully managed service. No configuration or coding required.</p>
+        </div>
+        <div>
+          <div class="chat-window">
+            <div class="chat-header">
+              <span>AI History Chatbot</span>
+              <div class="chat-status"><div class="status-dot"></div>Live — Connected to your library</div>
+            </div>
+            <div class="chat-body">
+              <div class="chat-msg user-msg">
+                <div class="avatar user">You</div>
+                <div class="bubble">"What commitments did we make regarding the eastern pipeline corridor?"</div>
+              </div>
+              <div class="chat-msg">
+                <div class="avatar ai">AI</div>
+                <div class="bubble ai-bubble">
+                  In 1988, your organization committed to a 25m exclusion zone along the eastern pipeline corridor as part of the Greenfield Expansion Agreement.
+                  <br><br>
+                  This commitment was reaffirmed in the 2003 Environmental Impact Review.
+                  <br><br>
+                  <div class="doc-cite">📄 Greenfield Expansion Agreement, 1988</div><br>
+                  <div class="doc-cite">📄 Environmental Impact Review, 2003</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § WHY CHATBOT -->
+  <section id="why-chatbot" class="bg-grey centered">
+    <div class="container" style="max-width:720px;">
+      <div class="section-label">Executive Rationale</div>
+      <h2>Why a Conversational Interface Works Better Than Traditional Search</h2>
+      <p style="margin-top:20px;font-size:1rem;color:#4B5563;line-height:1.8;">Conventional search requires users to know where information is stored, how it is categorized, and which keywords to use. A chatbot removes this friction by allowing users to ask questions naturally — just as they would ask a knowledgeable colleague. There is no training required and no system familiarity needed.</p>
+    </div>
+  </section>
+
+  <!-- § COMPARISON -->
+  <section id="comparison" class="bg-white">
+    <div class="container">
+      <div class="section-label">Comparison</div>
+      <h2 style="margin-bottom:36px;">AI Chatbot vs Traditional Search</h2>
+      <table class="compare-table">
+        <thead>
+          <tr><th>Traditional Search</th><th>AI History Chatbot</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Requires knowing the right keywords</td><td>Accepts natural language questions</td></tr>
+          <tr><td>Assumes familiarity with library structure</td><td>No knowledge of the system required</td></tr>
+          <tr><td>Returns long lists of documents to review</td><td>Returns direct answers with context</td></tr>
+          <tr><td>Time-consuming for busy executives</td><td>Designed for fast, confident decision support</td></tr>
+          <tr><td>Knowledge lost when experienced staff leave</td><td>Knowledge preserved and permanently reusable</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:.8rem;color:var(--muted);margin-top:16px;text-align:center;">The chatbot does not replace your digital library — it makes it usable by everyone in your organization.</p>
+    </div>
+  </section>
+
+  <!-- § EXAMPLE INTERACTION -->
+  <section id="example" class="bg-grey">
+    <div class="container">
+      <div class="section-label">Live Example</div>
+      <h2 style="margin-bottom:40px;text-align:center;">Exploring Historical Supplier Relationships</h2>
+      <div class="chat-window" style="max-width:700px;margin:0 auto;">
+        <div class="chat-header">
+          <span>AI History Chatbot</span>
+          <div class="chat-status"><div class="status-dot"></div>Connected to your library</div>
+        </div>
+        <div class="chat-body">
+          <div class="chat-msg user-msg">
+            <div class="avatar user">You</div>
+            <div class="bubble">Have we worked with supplier ACME Inc. before?</div>
+          </div>
+          <div class="chat-msg">
+            <div class="avatar ai">AI</div>
+            <div class="bubble ai-bubble">
+              Yes. Your organization previously worked with ACME Inc. on the P9973 Project in 1953. ACME provided welding services as part of the original infrastructure construction.
+              <br><br>
+              Relevant documents include:
+              <ul>
+                <li>Project P9973 Contractor Agreement</li>
+                <li>Welding Inspection Reports (1953–1954)</li>
+                <li>Asset Commissioning Records</li>
+              </ul>
+              <br>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <div class="doc-cite">📄 Contractor Agreement</div>
+                <div class="doc-cite">📄 Inspection Reports 1953</div>
+                <div class="doc-cite">📄 Commissioning Records</div>
+              </div>
+              <br>
+              Would you like to review these documents or see related projects?
+            </div>
+          </div>
+          <div class="chat-msg user-msg">
+            <div class="avatar user">You</div>
+            <div class="bubble">Show me related projects where ACME was involved.</div>
+          </div>
+          <div class="chat-msg">
+            <div class="avatar ai">AI</div>
+            <div class="bubble ai-bubble">
+              I found 3 additional projects involving ACME Inc. between 1950 and 1967. The largest was the Northern Expansion (1961–1964), where ACME served as the primary civil contractor.
+              <br><br>
+              <div class="doc-cite">📄 Northern Expansion Project File, 1961</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § BUSINESS BENEFITS -->
+  <section id="benefits-ai" class="bg-white centered">
+    <div class="container">
+      <div class="section-label">Business Value</div>
+      <h2>Business Benefits of an AI History Chatbot</h2>
+      <p class="section-intro">Designed for executives and decision-makers — not IT teams or records specialists.</p>
+      <div class="cards-grid col32">
+        <div class="card"><div class="card-icon">⚡</div><h3>Faster Decisions</h3><p>Reduce time spent searching for background information before key decisions.</p></div>
+        <div class="card"><div class="card-icon">🛡️</div><h3>Lower Risk</h3><p>Ensure decisions account for past commitments, designs, and actions.</p></div>
+        <div class="card"><div class="card-icon">👔</div><h3>Executive Accessibility</h3><p>No training or system knowledge required — ask a question, get an answer.</p></div>
+        <div class="card"><div class="card-icon">🔄</div><h3>Continuity</h3><p>Knowledge remains accessible despite leadership transitions and staff turnover.</p></div>
+        <div class="card"><div class="card-icon">📚</div><h3>Better Use of Archives</h3><p>Unlock the value from historical records that have never been searchable before.</p></div>
+        <div class="card"><div class="card-icon">✅</div><h3>Consistent Answers</h3><p>Everyone sees the same, authoritative information drawn from your records.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § SERVICE MODEL -->
+  <section id="service-model" class="bg-grey">
+    <div class="container">
+      <div class="two-col">
+        <div>
+          <div class="section-label">Managed Service</div>
+          <h2>No Configuration. No Coding. No Ongoing Burden.</h2>
+          <p class="subhead">The AI History Chatbot is delivered as part of the ExtractIQ managed service. You do not need to design prompts, configure models, label data, or write any code.</p>
+          <p style="margin-top:16px;font-size:.9rem;color:var(--muted);">Your team focuses on decisions. We manage the technology.</p>
+        </div>
+        <div class="service-highlight">
+          <p>Everything is handled end-to-end by ExtractIQ:</p>
+          <ul class="service-list">
+            <li>We connect the chatbot to your digital library</li>
+            <li>We ensure answers are grounded in your records only</li>
+            <li>We manage updates as new documents are added</li>
+            <li>We maintain accuracy and governance controls</li>
+          </ul>
+          <p class="bold-note">Your team focuses on decisions — we manage the technology.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- § TRUST & GOVERNANCE -->
+  <section id="trust" class="bg-white">
+    <div class="container" style="max-width:800px;">
+      <div class="section-label" style="text-align:center;">Trust &amp; Governance</div>
+      <h2 style="text-align:center;margin-bottom:48px;">Designed for Trust, Not Guesswork</h2>
+      <ul class="gov-list">
+        <li>
+          <div class="gov-icon">🔒</div>
+          <div><h4>Answers based only on your approved records</h4><p>The chatbot never draws on public internet data, general AI knowledge, or information from other clients.</p></div>
+        </li>
+        <li>
+          <div class="gov-icon">📎</div>
+          <div><h4>Clear references to source documents</h4><p>Every answer cites the specific documents it draws from — so users can verify and explore further.</p></div>
+        </li>
+        <li>
+          <div class="gov-icon">🌐</div>
+          <div><h4>No use of public or external data</h4><p>Your organizational history stays within your governance boundary. Nothing is exposed to external AI training.</p></div>
+        </li>
+        <li>
+          <div class="gov-icon">🛡️</div>
+          <div><h4>Aligned with your access controls</h4><p>The chatbot respects the same permissions structure as your SharePoint digital library — users only see what they're authorised to see.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- § CTA -->
+  <section id="cta-ai">
+    <div class="container">
+      <div class="section-label" style="color:rgba(255,255,255,.5)">Get Started</div>
+      <h2>Turn Historical Records Into Everyday Insight</h2>
+      <p>Start with a Digital History Assessment and see how an AI chatbot can safely unlock the value of your organizational history.</p>
+      <div class="cta-btn-row">
+        <a href="#" class="btn btn-white">Book a Digital History Assessment</a>
+        <a href="#" class="btn btn-outline-white" onclick="showPage('home')">Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- end page-chatbot -->
+
+
+<!-- ══ FOOTER (shared) ══ -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">Extract<span>IQ</span></div>
+      <div class="footer-tagline">Preserving the past. Informing the future.</div>
+    </div>
+    <div class="footer-col">
+      <h4>Solutions</h4>
+      <a href="#" onclick="showPage('home'); scrollTo('what-we-do')">Digital Library</a>
+      <a href="#" onclick="showPage('chatbot')">AI History Chatbot</a>
+      <a href="#" onclick="showPage('home'); scrollTo('specialist-services')">Specialist Capture</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">How It Works</a>
+      <a href="#">Case Studies</a>
+      <a href="#">Assessment Guide</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="#">hello@extractiq.com</a>
+      <a href="#">Book Assessment</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 ExtractIQ. All rights reserved.</p>
+    <p>Privacy Policy · Terms of Use</p>
+  </div>
+</footer>
+
+<script>
+  function showPage(name) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  }
+
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) {
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+    }
+  }
+</script>
+</body>
+</html>
